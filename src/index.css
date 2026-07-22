@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: #0A0E1A;
+}
+
+/* 用户端深空背景 */
+.space-bg {
+  background:
+    radial-gradient(ellipse at top, rgba(0, 229, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(177, 78, 255, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom left, rgba(0, 184, 217, 0.08) 0%, transparent 50%),
+    #0A0E1A;
+  position: relative;
+}
+
+.space-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+/* 玻璃拟态 */
+.glass {
+  background: rgba(17, 23, 38, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+}
+
+.glass-strong {
+  background: rgba(10, 14, 26, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+/* 霓虹文字 */
+.neon-text-cyan {
+  color: #00E5FF;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.6), 0 0 20px rgba(0, 229, 255, 0.3);
+}
+
+.neon-text-purple {
+  color: #B14EFF;
+  text-shadow: 0 0 10px rgba(177, 78, 255, 0.6), 0 0 20px rgba(177, 78, 255, 0.3);
+}
+
+/* 霓虹按钮 */
+.neon-btn-cyan {
+  background: linear-gradient(135deg, #00E5FF 0%, #00B8D9 100%);
+  color: #050810;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.5), 0 4px 16px rgba(0, 229, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.neon-btn-cyan:hover {
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.7), 0 6px 24px rgba(0, 229, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.neon-btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  color: #00E5FF;
+  transition: all 0.3s ease;
+}
+
+.neon-btn-ghost:hover {
+  background: rgba(0, 229, 255, 0.1);
+  border-color: #00E5FF;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 14, 26, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.5);
+}
+
+/* 输入框样式 */
+.neon-input {
+  background: rgba(17, 23, 38, 0.8);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  color: #E4E4E7;
+  transition: all 0.3s ease;
+}
+
+.neon-input:focus {
+  outline: none;
+  border-color: #00E5FF;
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15);
+}
+
+.neon-input::placeholder {
+  color: rgba(161, 161, 170, 0.6);
+}
+
+/* 后台空白风格 */
+.admin-bg {
+  background: #FFFFFF;
+  color: #18181B;
+}
+
+.admin-card {
+  background: #FFFFFF;
+  border: 1px solid #E4E4E7;
+  border-radius: 8px;
+}
+
+.admin-input {
+  background: #FFFFFF;
+  border: 1px solid #D4D4D8;
+  color: #18181B;
+  transition: all 0.2s ease;
+}
+
+.admin-input:focus {
+  outline: none;
+  border-color: #18181B;
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+}
+
+/* 动画 */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.animate-blink {
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+/* 隐藏 number 输入框的箭头 */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}

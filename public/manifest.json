@@ -1,0 +1,20 @@
+{
+  "id": "/?source=pwa",
+  "name": "归衡游戏",
+  "short_name": "归衡游戏",
+  "description": "归衡游戏 - 失控进化专业服务平台",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050b14",
+  "theme_color": "#06b6d4",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
